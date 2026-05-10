@@ -58,6 +58,8 @@ pkcs11-demo/
     └── references.md   # 참고 자료 정리
 ```
 
+> C를 선택한 이유: 8년간 C++로 개발해왔지만, 이 프로젝트는 PKCS#11 API 개념 증명이 목적이라 C로 작성했습니다. OpenSSL이 C API를 제공하기 때문에 일관성 유지도 고려했습니다. (SoftHSM2도 C API입니다.)
+
 ## Part 1: PKCS#11 Key Management Demo
 
 RSA 2048 키 쌍을 생성하고, 메시지에 서명한 뒤 검증합니다.

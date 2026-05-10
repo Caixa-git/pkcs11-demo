@@ -7,18 +7,15 @@
 #include <string.h>
 #include <stdlib.h>
 
-/* ============================================================
+/*
  * PKCS#11 키 관리 데모 구현
  *
- * 실제 쿠콘에서는 PKCS#11 C_Login → C_FindObjects → C_Sign
- * 플로우로 HSM과 통신했습니다. 여기서는 OpenSSL EVP API로
- * 동일한 논리 흐름을 재현했습니다.
+ * 쿠콘에서는 실제 HSM과 통신할 때 PKCS#11 C_Login → C_FindObjects → C_Sign
+ * 플로우를 사용했는데, 여기서는 OpenSSL EVP API로 동일한 논리 흐름을 재현했음.
  *
- * 참고:
- * - PKCS#11 v3.0 스펙 (oasis-open.org)
- * - OpenSSL EVP_PKEY_keygen 예제 (openssl.org/docs)
- * - SoftHSM2 문서 (github.com/opendnssec/SoftHSMv2)
- * ============================================================ */
+ * SoftHSM2가 있으면 실제 PKCS#11 연동으로 교체 가능.
+ * TODO: SoftHSM2 연동 모듈 추가 (시간 나면).
+ */
 
 #define MAX_SLOTS 4
 #define KEY_BITS 2048
