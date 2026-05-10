@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/caixa/pkcs11-demo/build/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
