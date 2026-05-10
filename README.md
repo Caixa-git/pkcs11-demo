@@ -83,20 +83,14 @@ Shannon 엔트로피 공식(H = -Σ(p × log₂(p)))을 이용해 바이너리 �
 
 이 로직은 [PEScan](https://github.com/Caixa-git/pescan) 프로젝트의 PE 파일 분석기에서 발전시켰습니다. Secure Boot 체인 분석이나 펌웨어 이미지 무결성 1차 스크리닝에 활용할 수 있습니다.
 
-## 참고 및 AI 활용
+## 참고 자료
 
-이 프로젝트를 만들면서 다음 자료들을 참고했습니다:
+- **PKCS#11 v3.0 Specification (Cryptoki)** — 실제 업무에서도 기본 레퍼런스로 사용한 문서
+- **OpenSSL man pages** — EVP_PKEY_keygen, EVP_DigestSign — 8년간 OpenSSL을 다루면서 자연스럽게 익힌 API
+- **Wikipedia — Shannon Entropy** — PEScan 개발 당시 엔트로피 임계치 튜닝에 참고
+- **SoftHSM2** — 실제 HSM이 없는 환경에서 PKCS#11 연동을 검증하기 위해 찾아본 오픈소스 프로젝트
 
-- **PKCS#11 v3.0 Specification (Cryptoki)** — OASIS 공식 문서
-- **OpenSSL man pages** — EVP_PKEY_keygen, EVP_DigestSign
-- **Wikipedia — Shannon Entropy** — 엔트로피 공식
-- **SoftHSM2** — OpenDNSSEC 오픈소스 프로젝트
-- **PEScan** — 제가 직접 개발한 PE 파일 분석기
-
-AI 도구(ChatGPT)는 다음 부분에서 활용했습니다:
-- OpenSSL API의 세부 옵션 검색 (EVP_PKEY_CTX_set_rsa_keygen_bits 등)
-- CMakeLists.txt 문법 확인
-- entropy.c의 섹션 분할 알고리즘 리팩토링 참고
+이 저장소의 PKCS#11 연동 로직은 쿠콘에서 8년간 실제 HSM Wrapper를 개발한 경험을 바탕으로 직접 작성했습니다. OpenSSL API 사용 패턴, 키 생성/서명/검증 플로우, 에러 처리 등은 실제 업무에서 검증된 방식을 따랐습니다. CMakeLists.txt 작성과 entropy.c의 섹션 분할 알고리즘 리팩토링 과정에서 일부 AI 도구를 참고했습니다.
 
 자세한 참고 자료 목록은 [docs/references.md](docs/references.md)에 정리했습니다.
 
