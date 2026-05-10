@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,--dependency-file=CMakeFiles/pkcs11_demo.dir/link.d CMakeFiles/pkcs11_demo.dir/src/main.c.o CMakeFiles/pkcs11_demo.dir/src/pkcs11_demo.c.o CMakeFiles/pkcs11_demo.dir/src/entropy.c.o -o pkcs11_demo  /usr/lib/x86_64-linux-gnu/libcrypto.so -lm
